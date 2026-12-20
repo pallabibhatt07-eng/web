@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WasteWise is a local waste collection information directory for Maitidevi, Kathmandu Ward 34.">
+  <title>WasteWise | Maitidevi Waste Collection Directory</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#home"><span aria-hidden="true">♻</span> WasteWise</a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#directory">Collection directory</a><a href="#report">Report</a>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">☾ Dark mode</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <p class="eyebrow">SDG 11 · Sustainable Cities and Communities</p>
+      <h1>A cleaner Maitidevi starts with knowing when waste is collected.</h1>
+      <p class="hero-text">Explore local waste collection schedules and services, find useful information and help keep your neighbourhood informed.</p>
+      <a class="button button-lime" href="#directory">Explore the directory <span aria-hidden="true">→</span></a>
+      <p class="location">⌖ Maitidevi, Ward 34 · Kathmandu Metropolitan City</p>
+    </div>
+  </section>
+
+  <section class="section container" id="about">
+    <div class="section-heading">
+      <p class="eyebrow">About the project</p>
+      <h2>Small local actions make cities healthier.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="prose">
+        <p>WasteWise is a community information project focused on waste collection schedules and services in Maitidevi, Ward 34, Kathmandu. When collection times and service details are unclear, residents may find it harder to manage household waste responsibly.</p>
+        <p>The project supports <strong>United Nations Sustainable Development Goal 11</strong>, which aims to make cities and human settlements inclusive, safe, resilient and sustainable. A reliable local directory can help residents find service information and identify details that need confirmation.</p>
+        <div class="fact-box">
+          <strong>Global context</strong>
+          <p>The World Bank's <em>What a Waste 2.0</em> report estimated that the world generated 2.01 billion tonnes of municipal solid waste in 2016. This is a global figure, not a measurement of Maitidevi.</p>
+          <a href="https://datatopics.worldbank.org/what-a-waste/" target="_blank" rel="noopener noreferrer">Source: World Bank – What a Waste</a>
+        </div>
+        <p class="official-contact"><strong>Municipal contact for waste-related matters:</strong> Kathmandu Metropolitan City lists its Environment Department contact as 01-5342148 and envdept@kathmandu.gov.np. Confirm current details on the <a href="https://kathmandu.gov.np/en/contact" target="_blank" rel="noopener noreferrer">official KMC contact page</a>.</p>
+      </div>
+      <aside class="impact-card">
+        <span class="impact-icon" aria-hidden="true">🌿</span>
+        <p class="impact-kicker">Our local focus</p>
+        <h3>Maitidevi · Ward 34</h3>
+        <p>Waste collection days, collection times, service categories and monthly fees.</p>
+        <span class="sdg-tag">SDG 11</span>
+      </aside>
+    </div>
+  </section>
+
+  <section class="directory-section section" id="directory">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Local directory</p>
+        <h2>Waste collection services</h2>
+        <p>Search by service or locality, filter by waste category and sort by monthly fee.</p>
+      </div>
+      <div id="data-warning" class="notice notice-warning" role="status">
+        <strong>Fieldwork required:</strong> The 15 entries below are empty templates, not real collection services. Replace them with 15 records you personally verify in Maitidevi before submitting. Do not present template information as collected data.
+      </div>
+      <div class="controls">
+        <label>Search services
+          <input id="search-input" type="search" placeholder="Search name, tole or collection day">
+        </label>
+        <label>Waste category
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="General waste">General waste</option>
+            <option value="Organic waste">Organic waste</option>
+            <option value="Recyclables">Recyclables</option>
+            <option value="Other">Other</option>
+            <option value="Not verified">Not verified</option>
+          </select>
+        </label>
+        <label>Sort by monthly fee
+          <select id="sort-select"><option value="low">Lowest first</option><option value="high">Highest first</option></select>
+        </label>
+        <label class="saved-control"><input id="saved-only" type="checkbox"> Saved only</label>
+      </div>
+      <div class="summary-grid" aria-live="polite">
+        <article class="summary-card"><span>Records shown</span><strong id="count-summary">0</strong></article>
+        <article class="summary-card"><span>Average monthly fee</span><strong id="average-summary">Not available</strong></article>
+        <article class="summary-card"><span>Categories shown</span><strong id="category-summary">0</strong></article>
+      </div>
+      <div id="service-list" class="service-grid" aria-live="polite"></div>
+      <p id="empty-message" class="empty-message" hidden>No records match your search. Try another keyword or category.</p>
+      <p id="load-error" class="notice notice-error" hidden>The directory could not be loaded. Check that data.json is in the repository root and try again.</p>
+    </div>
+  </section>
+
+  <section class="section container report-section" id="report">
+    <div class="section-heading">
+      <p class="eyebrow">Community contribution</p>
+      <h2>Report a new service or update</h2>
+      <p>Share a verified collection schedule or correct an existing entry. Submissions are stored in this browser using localStorage; they are not sent to the municipality or other visitors.</p>
+    </div>
+    <form id="report-form" novalidate>
+      <div class="form-grid">
+        <label>Service / collection point name *
+          <input id="record-name" type="text" maxlength="90" required>
+          <small class="field-error" id="name-error"></small>
+        </label>
+        <label>Tole / locality *
+          <input id="record-tole" type="text" maxlength="60" required>
+          <small class="field-error" id="tole-error"></small>
+        </label>
+        <label>Waste category *
+          <select id="record-category" required>
+            <option value="">Choose category</option><option>General waste</option><option>Organic waste</option><option>Recyclables</option><option>Other</option>
+          </select>
+          <small class="field-error" id="category-error"></small>
+        </label>
+        <label>Collection days *
+          <input id="record-days" type="text" placeholder="e.g. Sunday, Wednesday" required>
+          <small class="field-error" id="days-error"></small>
+        </label>
+        <label>Collection time *
+          <input id="record-time" type="text" placeholder="e.g. 7:00 AM–9:00 AM" required>
+          <small class="field-error" id="time-error"></small>
+        </label>
+        <label>Monthly fee (Rs.) *
+          <input id="record-fee" type="number" min="0" step="1" required>
+          <small class="field-error" id="fee-error"></small>
+        </label>
+        <label>Service status *
+          <select id="record-status" required><option value="">Choose status</option><option>Active</option><option>Temporarily unavailable</option><option>Needs verification</option></select>
+          <small class="field-error" id="status-error"></small>
+        </label>
+        <label>Date checked *
+          <input id="record-date" type="date" required>
+          <small class="field-error" id="date-error"></small>
+        </label>
+      </div>
+      <label class="notes-label">Source / additional notes
+        <textarea id="record-notes" rows="3" maxlength="300" placeholder="For example: visited the collection point and confirmed with the service provider."></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="button button-green" type="submit">Save record</button>
+        <button class="button button-outline" type="reset">Clear form</button>
+      </div>
+      <p id="form-message" class="success-message" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="brand footer-brand" href="#home">♻ WasteWise</a>
+    <p>Web Technology · BIT60124 · SDG Local Impact Project</p>
+    <p>Maitidevi, Ward 34, Kathmandu · Verify service details before relying on them.</p>
+  </div>
+</footer>
+</body>
+</html>
